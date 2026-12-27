@@ -1,1 +1,1 @@
-[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"br.com.conversordemoagem.app","sha256_cert_fingerprints":["FE:DE:4D:F3:FE:B2:B3:CE:3E:92:D1:D0:FC:CA:45:6E:4A:1D:F3:CA:D7:6F:F7:E6:AA:A3:36:E4:A8:2E:C2:30"]}}]
+[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"app.samecup.coffee","sha256_cert_fingerprints":["FE:DE:4D:F3:FE:B2:B3:CE:3E:92:D1:D0:FC:CA:45:6E:4A:1D:F3:CA:D7:6F:F7:E6:AA:A3:36:E4:A8:2E:C2:30"]}}]
