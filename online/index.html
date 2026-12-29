@@ -638,7 +638,7 @@ const RAW=[
 ['q2','Q2','1Zpresso',R(30,3),rnc,0,114,[[E,16],[m,32],[e,33],[M,58],[f,61]]],
 ['xp','X-Pro','1Zpresso',R(60,12),rnc,0,240,[[E,41],[m,72],[e,75],[M,127],[f,136]]],
 ['xu','X-Ultra','1Zpresso',R(60,12),rnc,0,240,[[E,42],[m,74],[e,77],[M,132],[f,139]]],
-['zp','ZP6','1Zpresso',P,nt,0,70,[[m,15],[e,17],[M,46],[f,49]]],
+['zp','ZP6 / ZP6 Special','1Zpresso',P,nt,0,70,[[m,15],[e,17],[M,46],[f,49]]],
 ['kin','M47','Kinu',D,'voltas a partir do zero',0,80,[[E,11],[m,22],[e,23],[M,40],[f,42],[F,78]]],
 ['hs','Skerton','Hario',N,'dentes a partir do zero',1,8,[[E,1],[m,2],[M,3],[f,4],[F,8]]],
 ['hm','Mini Mill','Hario',N,cz,1,18,[[E,1],[e,3],[m,4],[M,8],[f,9],[F,18]]],
@@ -660,16 +660,18 @@ const RAW=[
 ];
 // faixas publicadas pelo próprio fabricante: [espresso, coado, prensa], no índice de cada moedor
 const OF={k6:[[25,60],[90,120],[150]],k0:[[40],[100],[120,140]],c40:[[7,13],[18,35],[25,35]],s3:[[1,15],[50,80],[80,90]],s64:[[10,40],[80,130],[130,160]],ku:[0,[80,90]],zp:[0,[40,50]],br:[[1,30],[46,54],[55,60]],en:[0,[23]],ene:[[15],[25],[32]],vi:[0,[23]],o2:[0,[12]],op:[0,[20,24]],vs:[[10,30],[60,120],[120,150]],wi:[[5]]};
-const maker=(g,mv)=>{const o=OF[g.id];return!o||mv?'':X('A {0} indica: {1}.',g.mk,['Espresso','Coado','Prensa francesa'].map((n,j)=>o[j]?X(n)+' '+o[j].map(i=>g.fmt(i)).join('–'):'').filter(Boolean).join(', '))};
+const maker=(g,mv)=>{const o=OF[g.like||g.id];return!o||mv?'':X('A {0} indica: {1}.',g.mk,['Espresso','Coado','Prensa francesa'].map((n,j)=>o[j]?X(n)+' '+o[j].map(i=>g.fmt(i)).join('–'):'').filter(Boolean).join(', '))};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // reta entre mícrons e índice, por mínimos quadrados
 function line(p){const k=p.length,x=p.reduce((s,q)=>s+q[0],0)/k,y=p.reduce((s,q)=>s+q[1],0)/k,s=p.reduce((t,q)=>t+(q[0]-x)*(q[1]-y),0)/p.reduce((t,q)=>t+(q[0]-x)**2,0);return{s,c:y-s*x}}
-const BASE=RAW.map(([id,n,mk,fmt,u,lo,hi,p])=>({id,n:mk+' '+n,mk,fmt,u,lo,hi,...line(p)}));
+// variantes com as mesmas mós e o mesmo ajuste do modelo de base: [id, nome, base, marca se for outra]
+const VAR=[['c2f','C2 Fold','c2'],['c2m','C2 Max','c2'],['c3p','C3 Pro','c3'],['c3m','C3 Max','c3'],['c3s','C3S','c3'],['c3sp','C3S Pro','c3'],['c3sm','C3S Max','c3'],['c3ep','C3 ESP Pro','c3e'],['c40m3','C40 MK3','c40'],['c40m3r','C40 MK3 + Red Clix','c40r'],['jxps','JX-Pro S','jxp'],['jms','J-Max S','jm'],['q2s','Q2 S','q2'],['qair','Q Air','q2'],['xps','X-Pro S','xp'],['sgp','Smart Grinder Pro / Dose Control Pro','br','Sage']];
+const BASE=RAW.flatMap(([id,n,mk,fmt,u,lo,hi,p])=>[{id,n:mk+' '+n,mk,fmt,u,lo,hi,...line(p)},...VAR.filter(v=>v[2]===id).map(([i,m,,k=mk])=>({id:i,n:k+' '+m,mk:k,like:id,fmt,u,lo,hi,...line(p)}))]);
 const FM={int:g=>[N,'ajuste'],dec:g=>[D,'número no dial'],rot:g=>[R(g.cpr,g.cpn),rnc]};
 const custom=g=>{const[fmt,u]=FM[g.type](g);return{id:g.id,n:g.name,mk:X('Moedores que você cadastrou'),fmt,u,lo:g.lo||0,hi:g.max,w:g.w,el:!!g.el,base:g.inner||null,...line(g.pts.map(p=>[p.um,p.i]))}};
 
 /* Configuração interna: desloca toda a escala. A tabela do Breville vale para a de fábrica, 6 */
-BASE.find(g=>g.id==='br').base=6;
+BASE.forEach(g=>{if((g.like||g.id)==='br')g.base=6});
 const innerOf=id=>{const g=by[id];return(conf().inner||{})[id]||g?.base||null};
 const calId=(id,n=innerOf(id))=>'cal-'+id+(n&&n!==by[id]?.base?'-'+n:'');
 const calOf=(id,n=innerOf(id))=>S.cal[calId(id,n)];
@@ -745,7 +747,7 @@ const L=[{o2:4,k6:52,zp:41,ku:48},{o2:13,k6:83,zp:48,ku:72,ene:25},{o2:14,k6:85,
 function perc(a,b,i){const r=L.filter(l=>a in l&&b in l);for(let j=1;j<r.length;j++){const p=r[j-1],q=r[j];if(i>=p[a]&&i<=q[a]&&q[a]>p[a])return Math.round(p[b]+(q[b]-p[b])*(i-p[a])/(q[a]-p[a]))}return null}
 let S={a:'k6',b:'br',i:85,cal:{},cv:null,ia:null,ib:null,br:null};
 const dual=g=>!!(g&&(g.base||g.el)),nA=()=>S.ia||innerOf(S.a),nB=()=>S.ib||innerOf(S.b),uA=()=>um(by[S.a],S.i,nA());
-const inOpts=(g,n)=>(g.base?'':'<option value="">–</option>')+Array.from({length:g.id==='br'?10:20},(_,j)=>j+1).map(k=>`<option value="${k}" ${k===n?'selected':''}>${g.id==='br'&&k===6?X('{0} (de fábrica)',k):k}</option>`).join('');
+const inOpts=(g,n)=>(g.base?'':'<option value="">–</option>')+Array.from({length:(g.like||g.id)==='br'?10:20},(_,j)=>j+1).map(k=>`<option value="${k}" ${k===n?'selected':''}>${(g.like||g.id)==='br'&&k===6?X('{0} (de fábrica)',k):k}</option>`).join('');
 const um=(g,i,n)=>(i-g.c)/g.s+(calOf(g.id,n||undefined)||0),raw=(g,u,n)=>(u-(calOf(g.id,n||undefined)||0))*g.s+g.c;
 function conv(g,u,n=innerOf(g.id),far=false){const w=far||moved(g,n)?200:calOf(g.id,n)!=null?25:g.w||75,cl=v=>Math.min(g.hi,Math.max(g.lo,Math.round(v))),v=raw(g,u,n);
  return{i:cl(v),lo:cl(raw(g,u-w,n)),hi:cl(raw(g,u+w,n)),out:v<g.lo-.5?'fino demais':v>g.hi+.5?'grosso demais':''}}
@@ -771,7 +773,7 @@ function draw(){const A=by[S.a],B=by[S.b];S.i=Math.min(A.hi,Math.max(A.lo,S.i));
  $('um').textContent=X('Partículas em torno de {0} mícrons na régua da tabela, desenhadas ampliadas.',Math.max(0,Math.round(u/10)*10));grains(u);
  $('cl').textContent=X('{0}: ajuste que igualou',B.n);$('cv').textContent=B.fmt(S.cv??c.i);$('cx').hidden=calOf(S.b,nB())==null;const mv=moved(B,nB())?B:moved(A,nA())?A:null;$('inr').textContent=mv?mv.n+': '+(mv.base?X('A tabela vale para o ajuste interno {0}, e o seu está em {1}. Calibre uma vez para acertar.',mv.base,mv===B&&moved(B,nB())?nB():nA()):X('Você informou um ajuste interno. Calibre uma vez para acertar.')):S.a!==S.b&&[[S.a,nA()],[S.b,nB()]].some(([g,n])=>g==='ku'&&calOf(g,n)==null)?X('Com o K-Ultra, a diferença pode passar da faixa. Calibre uma vez para acertar.'):'';$('cs').disabled=S.a===S.b&&nA()===nB();
  $('cap').textContent=mic?X('Equivalentes a {0} mícrons. Toque em um moedor para usá-lo na conversão.',A.fmt(S.i)):X('Equivalentes a {0} no {1}. Toque em um moedor para usá-lo na conversão.',A.fmt(S.i),A.n);
- $('rows').innerHTML=ALL.map(g=>{const n=g.id===S.b?nB():undefined,k=wide(g,conv(g,u,n,far),n);return`<tr class="${g.id===S.b?'on':''}"><td><button data-g="${esc(g.id)}">${esc(g.n)}</button></td><td>${k.out?'–':g.fmt(k.i)}</td><td>${rng(g,k)}</td></tr>`}).join('');
+ const mi=mineIds();$('rows').innerHTML=ALL.filter(g=>!g.like||g.id===S.b||mi.includes(g.id)).map(g=>{const n=g.id===S.b?nB():undefined,k=wide(g,conv(g,u,n,far),n);return`<tr class="${g.id===S.b?'on':''}"><td><button data-g="${esc(g.id)}">${esc(g.n)}</button></td><td>${k.out?'–':g.fmt(k.i)}</td><td>${rng(g,k)}</td></tr>`}).join('');
  try{localStorage.setItem('moagem',JSON.stringify({a:S.a,b:S.b,i:S.i,br:S.br,...(old?{cal:old}:{})}))}catch{}}
 const set=o=>{Object.assign(S,{cv:null},('a'in o||'i'in o)&&{br:null},'a'in o&&{ia:null},'b'in o&&{ib:null},o);$('cmsg').textContent='';draw()};
 $('ain').onchange=x=>set({ia:+x.target.value||null});$('bin').onchange=x=>set({ib:+x.target.value||null});
