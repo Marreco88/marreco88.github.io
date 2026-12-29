@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta name="robots" content="noindex"><meta charset="utf-8">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><meta name="theme-color" content="#5c0a1a">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SameCup</title>
 <meta name="claude:search" content="Conversor de moagem de café entre moedores, com caderno de receitas, em português. A pessoa converte um ajuste de moedor para outro com margem, salva receitas com dose, água, tempo e moagem, define seus padrões, calibra e cadastra moedores que faltam. Visual vermelho e amarelo com grãos moídos desenhados. Também: tabela de cliques, coffee grinder setting converter, diário de café.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..112,400..800&family=Gabarito:wght@400..900&family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400..700&family=Schibsted+Grotesk:wght@400..900&display=swap">
+<style>@font-face{font-family:"Gabarito";src:url(gabarito.woff2) format('woff2');font-weight:100 900;font-display:block}@font-face{font-family:"Anybody";src:url(anybody.woff2) format('woff2');font-weight:100 900;font-display:block;font-stretch:50% 150%}@font-face{font-family:"Instrument Sans";src:url(instrument-sans.woff2) format('woff2');font-weight:100 900;font-display:block}@font-face{font-family:"Schibsted Grotesk";src:url(schibsted-grotesk.woff2) format('woff2');font-weight:100 900;font-display:block}</style>
 <style>
 :root{color-scheme:light dark;--red:light-dark(#b5152b,#7d0c1d);--deep:light-dark(#7d0c1d,#4d0611);--yel:#ffd02e;--bg:light-dark(#fff,#1c0a0d);--ink:light-dark(#26080d,#fbeef0);--soft:light-dark(#76474f,#d3a9b0);--line:light-dark(#ead3d7,#4a2229)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -35,7 +35,7 @@ label.f{display:grid;gap:4px;font-weight:600;font-size:14px;align-content:start}
 html{scroll-padding-top:72px}:lang(ko){word-break:keep-all}nav a{text-align:center;line-height:1.15}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><div id="faixa" style="background:#5c0a1a;color:#fff;padding:10px 16px;font:600 14px/1.4 system-ui,sans-serif;display:flex;gap:12px;align-items:center;justify-content:space-between"><span></span><a style="color:#5c0a1a;background:#ffd22e;border-radius:10px;padding:8px 12px;text-decoration:none;white-space:nowrap;flex:none;max-width:none;overflow:visible"></a></div>
-<script>(()=>{const T={pt:['Versão de teste. O app completo é para Android.','Dar opinião','Opinião sobre o SameCup','Meu moedor:\n\nO que funcionou:\n\nO que não funcionou:\n\nO que eu mudaria:\n'],en:['Test version. The full app is for Android.','Give feedback','SameCup feedback','My grinder:\n\nWhat worked:\n\nWhat didn\'t:\n\nWhat I would change:\n']},b=document.getElementById('faixa'),p=()=>{const t=T[document.documentElement.lang.slice(0,2)]||T.en;b.children[0].textContent=t[0];b.children[1].textContent=t[1];b.children[1].href='mailto:samecup.app@gmail.com?subject='+encodeURIComponent(t[2])+'&body='+encodeURIComponent(t[3])};p();new MutationObserver(p).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})()</script>
+<script>(()=>{const T={pt:['Versão online, em teste','Dar opinião','Opinião sobre o SameCup','Meu moedor:\n\nO que funcionou:\n\nO que não funcionou:\n\nO que eu mudaria:\n'],en:['Online version, in testing','Give feedback','SameCup feedback','My grinder:\n\nWhat worked:\n\nWhat didn\'t:\n\nWhat I would change:\n']},b=document.getElementById('faixa'),p=()=>{const t=T[document.documentElement.lang.slice(0,2)]||T.en;b.children[0].textContent=t[0];b.children[1].textContent=t[1];b.children[1].href='mailto:samecup.app@gmail.com?subject='+encodeURIComponent(t[2])+'&body='+encodeURIComponent(t[3])};p();new MutationObserver(p).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})()</script>
 <script>{let v='',t='';try{v=localStorage.getItem('visual')||'';t=localStorage.getItem('tema')||''}catch{}const d=document.documentElement.dataset;d.v=['rotulo','regua'].includes(v)?v:'botao';if(['claro','escuro'].includes(t))d.tema=t}</script>
 <nav aria-label="Seções"><a href="#converter"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><span>Converter</span></a><a href="#receitas"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6"/></svg><span>Receitas</span></a><a href="#moedores"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h10l-1.5 10h-7zM7 10a5 5 0 0 1 10 0M12 5V3h6"/></svg><span>Moedores</span></a><a href="#descobrir" id="nd" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3v2M12 3v2"/></svg><span>Balcão</span></a><a href="#coffesorium" id="nc" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l8 5V5L7 10zM18.5 9.5a4 4 0 0 1 0 5"/></svg><span>Coffesorium</span></a></nav>
 <main id="v-converter">
@@ -395,7 +395,7 @@ legend{font-weight:800;padding:0 0 6px}
 <div id="co-door" hidden style="margin:14px 0"><p>Tem uma cafeteria ou marca, é barista ou escreve sobre café? Publique no Coffesorium.</p><button class="b2" id="co-go">Quero publicar</button></div>
 <div id="ct" hidden><a class="b1" id="cta" style="display:inline-grid;place-items:center;min-height:44px;text-decoration:none">Escrever e-mail</a><p id="cte" style="margin-top:10px;user-select:all"></p></div></section>
 <p class="where" style="color:var(--soft);font-size:14px"></p>
-</main>
+<p><a href="privacidade.html" style="color:inherit">Política de privacidade</a></p><p><a href="termos.html" style="color:inherit">Termos de Uso</a></p></main>
 <style>
 /* Visuais: botao (padrão), rotulo e regua. Cores: a nossa (sem data-tema), claro e escuro */
 :root{--yel:#ffd02e;--red:#c81f2d;--top-in:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));--bot-in:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px));color-scheme:light}
@@ -598,7 +598,7 @@ body:has(:is(input:not([type=range],[type=checkbox],[type=file]),textarea):focus
 :root[data-v] #all table{font-size:min(16px,4vw)}
 :root[data-v=regua] #all :is(th,td){padding-left:4px;padding-right:4px}
 </style>
-
+<script src="ponte.js"></script>
 <script>{
 const $=i=>document.getElementById(i),E=180,e=380,m=360,M=660,f=690,F=1300;
 /* ---------- idiomas: web/textos.txt ---------- */
